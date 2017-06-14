@@ -1,5 +1,7 @@
 \# **[Installation & Usage](01-installation&usage)**
 
-\# Define Your Validation
+\# **[Define Your Validation](02-define-your-validation)**
 
-\# Define Your Validate-Mothods
+\# **[Form Validation](03-form-validation)**
+
+\# **[Define Your Validate-Mothods](04-define-your-validation-methods)**

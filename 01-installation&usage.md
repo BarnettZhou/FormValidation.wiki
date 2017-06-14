@@ -105,4 +105,8 @@ class MyController extends Controller
 }
 ```
 
-[next Define Your Validation](02-define-your-validation)
+---
+
+[next -> Define Your Validation](02-define-your-validation)
+
+author xuchen 2017-06-14

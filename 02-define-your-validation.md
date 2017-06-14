@@ -1,6 +1,6 @@
 # Define Your Validation
 
-定义一个Validation子类，你需要定义它的`init()`方法以及`fieldsValidationRules()`方法，以Usage中的代码为例
+定义一个`Validation`子类，你需要定义它的`init()`方法以及`fieldsValidationRules()`方法，以Usage中的代码为例
 
 ``` php
 <?php
@@ -86,7 +86,7 @@ public function store(Request $request) {
 }
 ```
 
-**例：使用依赖注入实例化MyValidation并进行一次表单验证**
+**例：使用依赖注入实例化`MyValidation`并进行一次表单验证**
 
 ``` php
 <?php
@@ -121,3 +121,9 @@ public function store(Request $request, MyValidation $service) {
 **`$trans`**: 变量类型转换方法，例如传递`'intval'`，则最后返回的值会被转换为整型。
 
 > 实际上获取表单的行为可以在`Validation`内部完成，但是这样做会将`Request`对象注入`Validation`类，导致代码的耦合。因此传递表单参数的行为被设计为使用`Validation::setFormParams()`方法自行完成。Validation类不负责防止SQL注入等，这部分功能由框架完成。
+
+---
+
+[next -> Form Validation](03-form-validation)
+
+author xuchen 2017-06-14
