@@ -10,12 +10,22 @@
 
 使用自带方法验证字段时，返回的数组键值为验证规则，数组值为当发生错误时需要返回的错误信息，例如[Installation & Usage](01-installation&usage)中`mobile`验证规则定义的格式。
 
-验证方法如下
+**验证方法支持接受参数**，如需要检查字符串是否大于20个字符，可以如此定义：
 
-|方法名|说明|
-|---|---|
-|required|该字段不能为空|
-|mobile|该字段需符合手机号格式|
+``` php
+<?php
+
+protected function fieldsValidationRules()
+{
+    return [
+        'content' => function() {
+            return ['max|20' => '内容不能超过20个字符'];
+        },
+    ];
+}
+```
+
+更多的验证方法请见[文档Define-Your-Validation-methods](04-define-your-validation-methods)
 
 ## 验证方法
 
