@@ -4,7 +4,7 @@
 
 ## 自定义验证规则
 
-使用自定义的验证规则时，若验证失败，则回调函数返回`false`即可。**注意只有在返回`false`时表单才会被判断为验证失败。**自定义验证规则的定义方法见[Installation & Usage](01-installation&usage)中的`type`验证规则即可。
+使用自定义的验证规则时，若验证失败，则回调函数返回`false`即可。注意**只有**在返回`false`时表单才会被判断为验证失败。自定义验证规则的定义方法见[Installation & Usage](01-installation&usage)中的`type`验证规则即可。
 
 ## Validation类提供的验证方法
 
