@@ -1,6 +1,6 @@
 # Define Your Validation
 
-定义一个`Validation`子类，你需要定义它的`init()`方法以及`fieldsValidationRules()`方法，以Usage中的代码为例
+定义一个`Validation`子类，你需要定义它的`fieldsValidationRules()`方法，以Usage中的代码为例
 
 ``` php
 <?php
@@ -12,17 +12,6 @@ use Xuchen\FormValidation\Validation;
 
 class MyValidation extends Validation
 {
-    /**
-     * 通过ClassName::init()的方式调用一个类的实例化
-     * 若使用依赖注入的方式调用则无须定义该方法
-     *
-     * @param string $className 当前类名
-     */
-    public static function init($className = __CLASS__)
-    {
-        return parent::init($className);
-    }
-
     public function test()
     {
         echo 'my validation works';die;
@@ -43,6 +32,11 @@ class MyValidation extends Validation
                     'mobile'    => '手机号格式不正确',
                 ];
             },
+            'content' => function() {
+                return [
+                    'maxzh:255' => '内容不能超过255个字符',
+                ]
+            },
             'type' => function() {
                 $type = $this->getFormParam('type', 'link', 'strval');
                 if (!in_array($type, ['city', 'academy', 'link'])) {
@@ -61,7 +55,7 @@ class MyValidation extends Validation
 子类的实例化可以通过以下三种方式实现：
 
 1. 使用`new`关键字实例化，不用赘述。
-2. 定义子类的`init()`方法（见上面的[例子](#t2)），使用`$newValidation = ClassName::init();`实例化。
+2. 使用`$newValidation = ClassName::init();`实例化，本例中可以使用`MyValidation::init()->test()`的方式调用`MyValidation`类中定义的test。
 3. 使用[Laravel依赖注入](https://laravel.com/docs/5.4/container#introduction)的方式实例化。
 
 > Laravel中推荐使用依赖注入的方式调用Validation。
@@ -112,7 +106,7 @@ public function store(Request $request, MyValidation $service) {
 
 若已经向`Validation`中传递了表单参数，则使用`Validation::getFormParam($key, $default, $trans)`方法可以获取表单参数的值。获取参数的例子在上面的子类定义部分已经给出。该方法主要用于`fieldsValidationRules()`中定义的回调方法里。
 
-参数列表：
+`Validation::getFormParam($key, $default, $trans)`的参数列表：
 
 **`$key`**: 表单中参数则键值。
 

@@ -4,11 +4,11 @@
 
 ## 自定义验证规则
 
-使用自定义的验证规则时，若验证失败，则回调函数返回`false`即可。注意**只有**在返回`false`时表单才会被判断为验证失败。自定义验证规则的定义方法见[Installation & Usage](01-installation&usage)中的`type`验证规则即可。
+使用自定义的验证规则时，若验证失败，则回调函数返回`false`即可。注意**只有**在返回`false`时表单才会被判断为验证失败。自定义验证规则的定义方法见[Installation&Usage](01-installation&usage)中的`type`验证规则即可。
 
 ## Validation类提供的验证方法
 
-使用自带方法验证字段时，返回的数组键值为验证规则，数组值为当发生错误时需要返回的错误信息，例如[Installation & Usage](01-installation&usage)中`mobile`验证规则定义的格式。
+使用自带方法验证字段时，返回的数组键值为验证规则，数组值为当发生错误时需要返回的错误信息，例如[Installation&Usage](01-installation&usage)中`mobile`验证规则定义的格式。
 
 **验证方法支持接受参数**，如需要检查字符串是否大于20个字符，可以如此定义：
 
@@ -19,11 +19,13 @@ protected function fieldsValidationRules()
 {
     return [
         'content' => function() {
-            return ['max|20' => '内容不能超过20个字符'];
+            return ['max:20' => '内容不能超过20个字符'];
         },
     ];
 }
 ```
+
+多个参数使用`,`分隔，例如`return ['some-method:param1,param2' => 'some thing went wrong']`
 
 更多的验证方法请见[文档Define-Your-Validation-methods](04-define-your-validation-methods)
 

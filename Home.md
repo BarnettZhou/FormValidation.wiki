@@ -5,3 +5,5 @@
 \# **[Form Validation](03-form-validation)**
 
 \# **[Define Your Validate-Mothods](04-define-your-validation-methods)**
+
+\# **[Use Form Data](06-use-form-data)**

@@ -8,12 +8,14 @@
 
 |方法名|说明|
 |---|---|
-|`required`|该字段不能为空|
+|`required:nullable`|该字段必填，但是如果`nullable=true`，可以传递一个空值，否则该字段不能为`null`|
+|`not-zero`|该字段的值不能为0|
+|`not-empty`|该字段不能为空，参数使用`empty()`函数返回真则返回错误|
 |`mobile`|该字段需符合大陆手机号格式，即13/15/17/18开头的11位数字字符串|
-|`max\|$length`|字符串的最大长度，使用`strlen()`函数检查，不适用于中文|
-|`min\|$length`|字符串的最小长度，使用`strlen()`函数检查，不适用于中文|
-|`maxzh\|$length`|字符串的最大长度，使用`mb_strlen()`函数检查，适用于中文|
-|`minzh\|$length`|字符串的最小长度，使用`mb_strlen()`函数检查，适用于中文|
+|`max:$length`|字符串的最大长度，使用`strlen()`函数检查，不适用于中文|
+|`min:$length`|字符串的最小长度，使用`strlen()`函数检查，不适用于中文|
+|`maxzh:$length`|字符串的最大长度，使用`mb_strlen()`函数检查，适用于中文|
+|`minzh:$length`|字符串的最小长度，使用`mb_strlen()`函数检查，适用于中文|
 |`email`|是否符合email格式|
 |`qq`|是否符合QQ格式，即5位以上的数字字符串|
 |`bank-account`|是否符合银行卡号格式，即16-19位的数字字符串|
@@ -39,8 +41,13 @@
 
 class MyValidation extends Xuchen\FormValidation\Validation
 {
-    public function init($className = __CLASS__) {
-        return parent::init($className);
+    protected function fieldsValidationRules()
+    {
+        return [
+            'string' => function () {
+                return ['max:20' => '字符串不能超过20个字符'];
+            },
+        ];
     }
 
     protected function fieldMax($field, $length)
@@ -67,7 +74,7 @@ class MyController extends Controller
     // 在Laravel中使用依赖注入调用即可
     public function index()
     {
-        $result = MyValidation::init()->setFormParams($_POST)->validateFields(['max']);
+        $result = MyValidation::init()->setFormParams($_POST)->validateFields(['string']);
         if ($result === false) {
             echo json_encode(['success' => false, 'msg' => MyVlidation::init()->getErrorMsg()]);
         } else {
