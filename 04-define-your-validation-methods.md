@@ -1,4 +1,4 @@
-# Define Your Validation methods
+# 定义你自己的表单验证方法
 
 ## Validation类自带的验证方法
 

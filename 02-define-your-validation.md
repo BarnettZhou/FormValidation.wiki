@@ -1,4 +1,4 @@
-# Define Your Validation
+# 自定义表单验证类
 
 定义一个`Validation`子类，你需要定义它的`fieldsValidationRules()`方法，以Usage中的代码为例
 
@@ -118,6 +118,6 @@ public function store(Request $request, MyValidation $service) {
 
 ---
 
-[next -> Form Validation](03-form-validation)
+[next -> 表单验证](03-form-validation)
 
 author xuchen 2017-06-14

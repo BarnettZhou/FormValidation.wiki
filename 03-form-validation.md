@@ -1,4 +1,4 @@
-# Form Validation
+# 表单验证
 
 可以通过定义子类的`fieldsValidationRules()`方法实现对字段的验证。`fieldsValidationRules()`方法需要返回一个数组，数组键名为需要验证的表单字段名；数组值为一个回调函数，回调函数中可以编写自定义的验证规则，也可以返回一个数组以使用`Validation`中预定义的验证规则。
 

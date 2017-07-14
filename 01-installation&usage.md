@@ -1,4 +1,4 @@
-# Installation & Usage
+# 安装与使用
 
 ## Installation
 
@@ -100,6 +100,8 @@ class MyController extends Controller
 
 ---
 
-[next -> Define Your Validation](02-define-your-validation)
+[next -> 自定义验证类](02-define-your-validation)
+
+事实上，你可以对照示例代码直接查看[表单验证](03-form-validation)的内容，开始进行表单验证。
 
 author xuchen 2017-06-14
